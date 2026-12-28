@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gaius Shop</title><style>
+ï»¿<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gaius Shop</title><style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f5f5f5}.top{background:#fb7701;color:#fff;padding:10px;text-align:center;font-weight:bold}
 header{background:#fff;padding:12px;position:sticky;top:0;box-shadow:0 2px 8px #ddd}.logo{color:#fb7701;font-size:28px;font-weight:900}.logo span{color:#111}
 .search{display:flex;margin-top:10px;border:2px solid #fb7701;border-radius:25px;overflow:hidden}.search input{flex:1;border:0;padding:12px;outline:0}.search button{background:#fb7701;color:#fff;border:0;padding:0 22px;font-weight:bold}
@@ -10,12 +10,12 @@ header{background:#fff;padding:12px;position:sticky;top:0;box-shadow:0 2px 8px #
 .add{width:100%;background:#fb7701;color:#fff;border:0;padding:11px;border-radius:25px;font-weight:bold;margin-top:8px}
 .cart{position:fixed;right:16px;bottom:16px;background:#111;color:#fff;border:0;padding:15px 20px;border-radius:30px;font-weight:bold}
 </style></head><body>
-<div class="top">?? FREE delivery on first order • Flash Sale!</div>
-<header><div class="logo">gaius<span>shop</span> ??</div><div class="search"><input id="q" placeholder="Search shoes, phones, clothes..." onkeyup="render()"><button>Search</button></div></header>
-<div class="cats"><button onclick="cat='All';render()">All</button><button onclick="cat='Fashion';render()">?? Fashion</button><button onclick="cat='Phones';render()">?? Phones</button><button onclick="cat='Shoes';render()">?? Shoes</button><button onclick="cat='Home';render()">?? Home</button></div>
-<div class="hero"><h1>? Lightning Deals</h1><p>Up to 90% OFF • Shop like a billionaire</p></div>
+<div class="top">FREE delivery on first order â€¢ Flash Sale!</div>
+<header><div class="logo">gaius<span>shop</span> </div><div class="search"><input id="q" placeholder="Search shoes, phones, clothes..." onkeyup="render()"><button>Search</button></div></header>
+<div class="cats"><button onclick="cat='All';render()">All</button><button onclick="cat='Fashion';render()">Fashion</button><button onclick="cat='Phones';render()">Phones</button><button onclick="cat='Shoes';render()">Shoes</button><button onclick="cat='Home';render()">Home</button></div>
+<div class="hero"><h1>? Lightning Deals</h1><p>Up to 90% OFF â€¢ Shop like a billionaire</p></div>
 <div class="grid" id="grid"></div>
-<button class="cart" onclick="checkout()">?? Cart (<span id="count">0</span>) • ?<span id="total">0</span></button>
+<button class="cart" onclick="checkout()">Cart (<span id="count">0</span>) â€¢ ?<span id="total">0</span></button>
 <script>
 let cat='All',cart=[];
 let products=[
@@ -27,8 +27,10 @@ let products=[
 {name:'Electric Blender 2L',price:16500,old:45000,cat:'Home',img:'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500'},
 {name:'Hoodie Oversize Unisex',price:6900,old:19000,cat:'Fashion',img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500'},
 {name:'Phone Case + Screen Guard',price:1500,old:6000,cat:'Phones',img:'https://images.unsplash.com/photo-1601593346740-925612772716?w=500'}];
-function render(){let q=document.getElementById('q').value.toLowerCase();grid.innerHTML=products.filter(p=>(cat=='All'||p.cat==cat)&&p.name.toLowerCase().includes(q)).map(p=>`<div class="card"><img src="${p.img}"><div class="info"><div class="name">${p.name}</div><span class="tag">-75% FLASH SALE</span><div class="price">?${p.price.toLocaleString()} <span class="old">?${p.old.toLocaleString()}</span></div>????? (2k+ sold)<button class="add" onclick="add(${products.indexOf(p)})">Add to Cart</button></div></div>`).join('')}
+function render(){let q=document.getElementById('q').value.toLowerCase();grid.innerHTML=products.filter(p=>(cat=='All'||p.cat==cat)&&p.name.toLowerCase().includes(q)).map(p=>`<div class="card"><img src="${p.img}"><div class="info"><div class="name">${p.name}</div><span class="tag">-75% FLASH SALE</span><div class="price">?${p.price.toLocaleString()} <span class="old">?${p.old.toLocaleString()}</span></div>(2k+ sold)<button class="add" onclick="add(${products.indexOf(p)})">Add to Cart</button></div></div>`).join('')}
 function add(i){cart.push(products[i]);count.innerText=cart.length;total.innerText=cart.reduce((a,b)=>a+b.price,0).toLocaleString();alert('Added: '+products[i].name)}
 function checkout(){if(!cart.length)return alert('Cart is empty');alert('Total: ?'+cart.reduce((a,b)=>a+b.price,0).toLocaleString())}
 render();
-</script></body></html>
+</script><script>function checkout(){if(!cart.length)return alert('Cart is empty');let t=cart.reduce((a,b)=>a+b.price,0);let m=encodeURIComponent('Hello Gaius Shop, I want to order: '+cart.map(p=>p.name).join(', ')+' | Total: NGN '+t.toLocaleString());window.open('https://wa.me/2349134027821?text='+m)}</script></body></html>
+
+
